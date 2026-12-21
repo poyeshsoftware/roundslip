@@ -1,0 +1,93 @@
+\documentclass[10pt]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{roundslip}
+\usepackage{hyperref}
+\title{Roundslip\\Printable match records}
+\author{Poyesh Software}
+\date{Version 0.1.0, December 2026}
+\begin{document}
+\maketitle
+A scoresheet often needs one more line just as a session ends.
+Roundslip repeats the header across page breaks and numbers each
+entry automatically. Leave the marks that matter to the players:
+the package does no arithmetic and assumes no scoring system.
+\section{Setup}
+Put \verb|roundslip.sty| beside your source file and then load the following package in the preamble:
+\verb|\usepackage{roundslip}|. Run pdfLaTeX twice to settle column
+widths. The style loads array and longtable. The links in this guide
+use hyperref, which the style itself does not require.
+\section{First sheet}
+\begin{verbatim}
+\RoundSlipHeading{Club night}{2}{7}
+\RoundSlipPlayers{Morgan Lee}{Alex Taylor}
+\begin{roundslip}{A}{B}{Reason}
+  \RoundSlipRow{1}{0}{Single}
+  \RoundSlipBlanks{3}
+\end{roundslip}
+\RoundSlipSignatures
+\end{verbatim}
+\RoundSlipHeading{Club night}{2}{7}
+\RoundSlipPlayers{Morgan Lee}{Alex Taylor}
+\begin{roundslip}{A}{B}{Reason}
+\RoundSlipRow{1}{0}{Single}
+\RoundSlipBlanks{3}
+\end{roundslip}
+\RoundSlipSignatures
+\newpage
+\section{Record cumulative points}
+For a five-point \href{https://boardgammon.com/}{backgammon match},
+record the new total after each game. A doubled single is worth two
+points here. Compare line two with line one before signing.
+\begin{verbatim}
+\begin{roundslip}{A total}{B total}{Game}
+  \RoundSlipRow{1}{0}{Single}
+  \RoundSlipRow{1}{2}{B wins at cube 2}
+  \RoundSlipRow{3}{2}{Gammon at cube 1}
+\end{roundslip}
+\end{verbatim}
+\begin{roundslip}{A total}{B total}{Game}
+\RoundSlipRow{1}{0}{Single}
+\RoundSlipRow{1}{2}{B wins at cube 2}
+\RoundSlipRow{3}{2}{Gammon at cube 1}
+\end{roundslip}
+\section{Record individual results}
+For a \href{https://boardgammon.com/chess/}{chess session},
+keep player columns fixed and note color changes in the last column.
+Here the second row is a draw and the third round has no opponent.
+\begin{verbatim}
+\begin{roundslip}{A}{B}{Note}
+  \RoundSlipRow{1}{0}{A had White}
+  \RoundSlipRow{$1/2$}{$1/2$}{B had White}
+  \RoundSlipRow{--}{--}{Bye, no game}
+\end{roundslip}
+\end{verbatim}
+\begin{roundslip}{A}{B}{Note}
+\RoundSlipRow{1}{0}{A had White}
+\RoundSlipRow{$1/2$}{$1/2$}{B had White}
+\RoundSlipRow{--}{--}{Bye, no game}
+\end{roundslip}
+The publisher maintains both linked sites. All examples are fictional.
+\section{Layout reference}
+The heading takes event, round and table. The two player names wrap
+independently. The three environment arguments label the editable
+columns. Each row takes three cells. Escape special characters such
+as \verb|\&| and \verb|\%|. Blank counts must be nonnegative integers.
+Use a single-column document outside floats. A single row cannot split
+across pages. Use short words in narrow columns. The optional signature
+lines are independent paragraphs and may move to the next page.
+\section{Tear-out practice sheet}
+Changing the minimum strut height locally leaves other sheets alone.
+\begin{verbatim}
+{\setlength{\RoundSlipHeight}{6mm}
+ \begin{roundslip}{First}{Second}{Note}
+ \RoundSlipBlanks{36}
+ \end{roundslip}}
+\end{verbatim}
+\clearpage
+\RoundSlipHeading{Practice}{\rule{12mm}{.4pt}}{\rule{12mm}{.4pt}}
+{\setlength{\RoundSlipHeight}{6mm}
+\begin{roundslip}{First}{Second}{Note}
+\RoundSlipBlanks{36}
+\end{roundslip}}
+\RoundSlipSignatures
+\end{document}

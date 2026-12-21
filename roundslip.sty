@@ -1,0 +1,31 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{roundslip}[2026/12/21 v0.1.0 Printable match records]
+\RequirePackage{array}
+\RequirePackage{longtable}
+\newcounter{rsliprow}
+\newlength{\RoundSlipHeight}
+\setlength{\RoundSlipHeight}{5mm}
+\newcommand{\RoundSlipHeading}[3]{%
+  \par\medskip\noindent{\large\bfseries #1}\par\nobreak
+  \noindent Round: #2\hfill Table: #3\par\nobreak\smallskip}
+\newcommand{\RoundSlipPlayers}[2]{%
+  \noindent\parbox[t]{.47\linewidth}{\raggedright\textbf{A}\quad #1}\hfill
+  \parbox[t]{.47\linewidth}{\raggedright\textbf{B}\quad #2}\par}
+\newcommand{\RoundSlipSignatures}{%
+  \par\bigskip\noindent A: \rule{.36\linewidth}{.4pt}\hfill
+  B: \rule{.36\linewidth}{.4pt}\par}
+\newenvironment{roundslip}[3]{%
+  \par\setcounter{rsliprow}{0}%
+  \setlength{\tabcolsep}{.012\linewidth}%
+  \begin{longtable}{@{}r p{.19\linewidth} p{.19\linewidth} p{.37\linewidth}@{}}
+  \hline No. & \textbf{#1} & \textbf{#2} & \textbf{#3}\\\hline
+  \endhead
+  \hline\endfoot
+}{\end{longtable}}
+\newcommand{\RoundSlipRow}[3]{%
+  \stepcounter{rsliprow}\arabic{rsliprow}\rule{0pt}{\RoundSlipHeight}%
+  & #1 & #2 & #3\tabularnewline\hline}
+\ExplSyntaxOn
+\newcommand{\RoundSlipBlanks}[1]{\prg_replicate:nn {#1}{\RoundSlipRow{}{}{}}}
+\ExplSyntaxOff
+\endinput
